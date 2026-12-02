@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organigrama Institucional — Superintendencia de Educación | Gobierno de Chile</title>
+  <meta name="description" content="Organigrama interactivo oficial de la Superintendencia de Educación de Chile, actualizado con las Resoluciones Exentas vigentes a diciembre de 2026.">
+
+  <!-- Fuentes Oficiales del Brandkit Supereduc (Roboto + Fira Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Iconografía Oficial del Brandkit (Bootstrap Icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Hojas de Estilo del Brandkit Web Supereduc -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/organigrama.css">
+</head>
+<body class="org-body">
+
+  <!-- Enlace de Salto Accesible (WCAG 2.1 AA) -->
+  <a href="#main-content" class="skip-link">Saltar al organigrama institucional</a>
+
+  <!-- Franja Tricolor Superior de Gobierno -->
+  <div class="gob-top-stripe" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. BARRA SUPERIOR DE ACCESIBILIDAD Y ESTADO
+       ======================================================================== -->
+  <div class="org-a11y-bar" role="region" aria-label="Herramientas de accesibilidad y gobierno">
+    <div class="org-a11y-inner">
+      <div class="org-a11y-gov">
+        <img src="img/cinta-chile.svg" alt="" aria-hidden="true">
+        <span>Sitio oficial &bull; Superintendencia de Educación &bull; Gobierno de Chile</span>
+      </div>
+
+      <div class="org-a11y-controls" role="group" aria-label="Controles de accesibilidad visual">
+        <button type="button" class="org-a11y-btn" id="btnFontDown" title="Disminuir tamaño de texto" aria-label="Disminuir tamaño de texto">A-</button>
+        <button type="button" class="org-a11y-btn" id="btnFontReset" title="Restablecer tamaño de texto" aria-label="Restablecer tamaño de texto">A</button>
+        <button type="button" class="org-a11y-btn" id="btnFontUp" title="Aumentar tamaño de texto" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" class="org-a11y-btn" id="btnContrast" aria-pressed="false" title="Activar o desactivar modo alto contraste">
+          <i class="bi bi-circle-half" aria-hidden="true"></i>
+          <span>Alto Contraste</span>
+        </button>
+        <button type="button" class="org-a11y-btn" id="btnPrintTop" title="Imprimir o guardar como PDF">
+          <i class="bi bi-printer" aria-hidden="true"></i>
+          <span>Imprimir</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. CABECERA INSTITUCIONAL (PALETA OFICIAL + LOGOTIPO SUPEREDUC)
+       ======================================================================== -->
+  <header class="org-hero" role="banner">
+    <div class="org-hero-inner">
+      <div class="org-hero-brand">
+        <a href="https://www.supereduc.cl/" target="_blank" rel="noopener noreferrer" class="org-logo-wrap" title="Ir al portal institucional de la Superintendencia de Educación">
+          <img
+            src="img/logo-supereduc-rojo.svg"
+            alt="Logotipo oficial de la Superintendencia de Educación, Gobierno de Chile"
+          >
+        </a>
+        <div class="org-hero-titles">
+          <span class="org-hero-kicker">
+            <i class="bi bi-diagram-3-fill" aria-hidden="true"></i>
+            Estructura Orgánica Vigente
+          </span>
+          <h1 class="org-hero-title">Organigrama Institucional</h1>
+          <p class="org-hero-sub">
+            Superintendencia de Educación &mdash; Ministerio de Educación &bull; Gobierno de Chile
+          </p>
+        </div>
+      </div>
+
+      <div class="org-hero-meta">
+        <span class="org-update-badge" title="Última actualización normativa reflejada: REX N° 0801 de fecha 30.11.2026">
+          <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+          Actualizado al <strong>1 de diciembre de 2026</strong>
+        </span>
+        <div class="org-hero-stats" id="heroStats" aria-label="Resumen cuantitativo de la estructura">
+          <!-- Rellenado dinámicamente desde ORG_DATA -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. BARRA DE HERRAMIENTAS INTERACTIVA (BUSCADOR, VISTAS Y FILTROS)
+       ======================================================================== -->
+  <section class="org-toolbar" aria-label="Controles de exploración del organigrama">
+    <div class="org-toolbar-inner">
+
+      <!-- Fila 1: Buscador + Vistas + Acciones -->
+      <div class="org-toolbar-row">
+        <div class="org-search-wrap">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label for="orgSearchInput" class="visually-hidden">Buscar división, departamento, unidad, oficina o Resolución Exenta</label>
+          <input
+            type="search"
+            id="orgSearchInput"
+            class="org-search-input"
+            placeholder="Buscar unidad, departamento, oficina o REX (ej: 0801, SIAC, Ciberseguridad)..."
+            autocomplete="off"
+          >
+          <button type="button" id="btnClearSearch" class="org-search-clear" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <span id="searchStatus" class="org-search-status" role="status" aria-live="polite"></span>
+
+        <div class="org-toolbar-actions">
+          <div class="org-view-switch" role="tablist" aria-label="Modo de visualización del organigrama">
+            <button type="button" role="tab" id="viewTreeBtn" class="org-view-btn active" aria-selected="true" aria-controls="treeViewContainer">
+              <i class="bi bi-diagram-3" aria-hidden="true"></i>
+              <span>Vista Completa</span>
+            </button>
+            <button type="button" role="tab" id="viewFocusBtn" class="org-view-btn" aria-selected="false" aria-controls="focusViewContainer">
+              <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+              <span>Por División</span>
+            </button>
+          </div>
+
+          <button type="button" class="org-action-btn" id="btnExpandAll" title="Expandir todas las ramas del organigrama">
+            <i class="bi bi-arrows-expand" aria-hidden="true"></i>
+            <span>Expandir todo</span>
+          </button>
+          <button type="button" class="org-action-btn" id="btnCollapseAll" title="Contraer las ramas de detalle para ver la estructura macro">
+            <i class="bi bi-arrows-collapse" aria-hidden="true"></i>
+            <span>Vista resumida</span>
+          </button>
+          <button type="button" class="org-action-btn org-action-btn--primary" id="btnToggleLegend" aria-expanded="false" aria-controls="legendDrawer">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <span>Marco Normativo (REX 0631)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Filtros por Nivel Jerárquico (REX N° 0631) -->
+      <div class="org-filters-row" role="group" aria-label="Filtrar por nivel jerárquico según REX 0631">
+        <span class="org-filter-label"><i class="bi bi-funnel" aria-hidden="true"></i> Jerarquía:</span>
+        <button type="button" class="org-filter-btn active" data-filter="all">Todos</button>
+        <button type="button" class="org-filter-btn" data-filter="division">
+          <span class="org-filter-dot" style="background: var(--gob-azul-oscuro);"></span> División / Fiscalía / Intendencia
+        </button>
+        <button type="button" class="org-filter-btn" data-filter="departamento">
+          <span class="org-filter-dot" style="background: #0284c7;"></span> Departamento
+        </button>
+        <button type="button" class="org-filter-btn" data-filter="unidad">
+          <span class="org-filter-dot" style="background: #475569;"></span> Unidad
+        </button>
+        <button type="button" class="org-filter-btn" data-filter="coordinacion">
+          <span class="org-filter-dot" style="background: #6d28d9;"></span> Coordinación
+        </button>
+        <button type="button" class="org-filter-btn" data-filter="oficina">
+          <span class="org-filter-dot" style="background: #d97706;"></span> Oficina
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. CAJÓN DESPLEGABLE: NORMA MARCO (REX N° 0631) Y LEYENDA CROMÁTICA
+       ======================================================================== -->
+  <aside id="legendDrawer" class="org-legend-drawer" aria-label="Marco normativo y leyenda cromática">
+    <div class="org-legend-card">
+      <div>
+        <h3><i class="bi bi-journal-bookmark-fill" aria-hidden="true"></i> I. De la Estructura Jerárquica (REX N.° 0631)</h3>
+        <p>
+          <strong>Resolución Exenta N.° 0631</strong>, de fecha <strong>24.08.2018</strong>. Deja sin efecto REX N.° 0867, de 2017 de la Superintendencia de Educación, por razones que indica, estableciendo el orden jerárquico institucional:
+        </p>
+        <ol class="org-hierarchy-list">
+          <li>1. División - Fiscalía</li>
+          <li>2. Departamento</li>
+          <li>3. Unidad</li>
+          <li>4. Coordinación</li>
+          <li>5. Oficina</li>
+        </ol>
+      </div>
+      <div>
+        <h3><i class="bi bi-palette-fill" aria-hidden="true"></i> Código de Color por Rama Funcional</h3>
+        <p>
+          Cada gran división del nivel central comparte su color distintivo con su respectiva unidad o coordinación homóloga en las <strong>Direcciones Regionales</strong>:
+        </p>
+        <div class="org-color-legend">
+          <div class="org-color-item"><span class="org-color-swatch" style="background: var(--rama-direccion);"></span> Dirección Nacional / Regional</div>
+          <div class="org-color-item"><span class="org-color-swatch" style="background: var(--rama-comunicaciones);"></span> Comunicaciones y Denuncias</div>
+          <div class="org-color-item"><span class="org-color-swatch" style="background: var(--rama-fiscalia);"></span> División de Fiscalía</div>
+          <div class="org-color-item"><span class="org-color-swatch" style="background: var(--rama-fiscalizacion);"></span> División de Fiscalización</div>
+          <div class="org-color-item"><span class="org-color-swatch" style="background: var(--rama-dag);"></span> Administración General</div>
+          <div class="org-color-item"><span class="org-color-swatch" style="background: var(--rama-parvularia);"></span> Intendencia Ed. Parvularia</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       5. CONTENIDO PRINCIPAL DEL ORGANIGRAMA INTERACTIVO
+       ======================================================================== -->
+  <main id="main-content" class="org-main" tabindex="-1">
+
+    <div class="org-help-strip">
+      <div>
+        <i class="bi bi-cursor-fill" style="color: var(--gob-azul-claro);" aria-hidden="true"></i>
+        <strong>Cómo explorar:</strong> Haz clic en cualquier recuadro para ver su <strong>Resolución Exenta vigente</strong>, ruta jerárquica y dependencias directas. Usa los botones <i class="bi bi-chevron-down" aria-hidden="true"></i> para contraer o expandir ramas.
+      </div>
+      <div style="font-size: 0.78rem; color: var(--texto-muted);">
+        <i class="bi bi-universal-access-circle" aria-hidden="true"></i> Navegación por teclado habilitada (WCAG 2.1 AA)
+      </div>
+    </div>
+
+    <!-- MODO A: VISTA COMPLETA EN ÁRBOL JERÁRQUICO -->
+    <div id="treeViewContainer" class="org-tree-view" role="tabpanel" aria-labelledby="viewTreeBtn">
+      <!-- Renderizado dinámicamente desde JavaScript (ORG_DATA) -->
+    </div>
+
+    <!-- MODO B: VISTA ENFOQUE POR DIVISIÓN -->
+    <div id="focusViewContainer" class="org-focus-view" role="tabpanel" aria-labelledby="viewFocusBtn">
+      <div class="org-focus-tabs" id="focusTabsBar" role="tablist" aria-label="Seleccionar división o área para vista detallada"></div>
+      <div id="focusPanelContent"></div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================
+       6. PIE DE PÁGINA INSTITUCIONAL DEL BRANDKIT SUPEREDUC
+       ======================================================================== -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="footer-institutional-banners" aria-label="Portales de Transparencia y Trámites">
+      <a href="https://transparencia.supereduc.cl/iris_gplus/Transparencia/index_minisitio.jsp?id=11" target="_blank" rel="noopener noreferrer" class="footer-institutional-banner">
+        <span class="banner-badge" aria-hidden="true"></span>
+        <strong>Solicitud de información<br>Ley de Transparencia</strong>
+      </a>
+      <a href="https://transparencia.supereduc.cl/IRIS_FILES/_T.ACTIVA/3025/28-12-2018-12-24-11.078754999999999.html" target="_blank" rel="noopener noreferrer" class="footer-institutional-banner">
+        <span class="banner-badge" aria-hidden="true"></span>
+        <strong>Compromisos de<br>Gestión Institucional</strong>
+      </a>
+      <a href="https://www.supereduc.cl/registro-de-tramites-digitales/" target="_blank" rel="noopener noreferrer" class="footer-institutional-banner">
+        <span class="banner-badge" aria-hidden="true"></span>
+        <strong>Gobierno<br>Transparente</strong>
+      </a>
+    </div>
+
+    <div class="footer-content">
+      <div class="footer-section footer-col-identity">
+        <img class="footer-logo" src="img/logo-supereduc-rojo.svg" alt="Logotipo oficial de la Superintendencia de Educación" width="146" height="56" loading="lazy">
+        <p class="footer-institution">
+          <strong>Superintendencia de Educación</strong><br>
+          Ministerio de Educación<br>
+          Gobierno de Chile
+        </p>
+      </div>
+
+      <div class="footer-section footer-col-contact">
+        <h5>Atención Ciudadana</h5>
+        <p><i class="bi bi-telephone" aria-hidden="true"></i> <span><strong>Mesa Central:</strong> 600 3600 390</span></p>
+        <p><i class="bi bi-clock" aria-hidden="true"></i> <span>Lunes a Viernes de 09:00 a 13:00 hrs.</span></p>
+        <a class="footer-contact-link" href="https://siac.supereduc.cl/autoatencion/formulario.php" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-envelope" aria-hidden="true"></i> Formulario de contacto web
+        </a>
+      </div>
+
+      <div class="footer-section footer-col-related">
+        <h5>Sitios Relacionados</h5>
+        <ul class="footer-nav-list">
+          <li><a href="https://www.supereduc.cl/" target="_blank" rel="noopener noreferrer">Portal Superintendencia de Educación</a></li>
+          <li><a href="https://www.mineduc.cl/" target="_blank" rel="noopener noreferrer">Ministerio de Educación (MINEDUC)</a></li>
+          <li><a href="https://www.agenciaeducacion.cl/" target="_blank" rel="noopener noreferrer">Agencia de Calidad de la Educación</a></li>
+          <li><a href="https://www.ayudamineduc.cl/" target="_blank" rel="noopener noreferrer">Ayuda Mineduc</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Superintendencia de Educación &bull; Gobierno de Chile. Estructura Orgánica Oficial actualizada a diciembre de 2026.</p>
+    </div>
+
+    <div class="footer-tricolor" aria-hidden="true">
+      <img src="img/tricolor estrella.webp" alt="" loading="lazy">
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       7. MODAL ACCESIBLE DE FICHA INSTITUCIONAL (WAI-ARIA)
+       ======================================================================== -->
+  <div id="nodeModalOverlay" class="org-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalNodeTitle">
+    <div class="org-modal-card" id="nodeModalCard">
+      <div class="org-modal-header">
+        <div class="org-modal-head-info">
+          <div class="org-node-avatar" id="modalNodeAvatar" aria-hidden="true">
+            <i class="bi bi-building"></i>
+          </div>
+          <div>
+            <span class="org-level-tag" id="modalNodeLevel">Nivel</span>
+            <h2 id="modalNodeTitle" class="org-modal-title">Nombre de la Unidad</h2>
+          </div>
+        </div>
+        <button type="button" class="org-modal-close" id="btnCloseModal" aria-label="Cerrar ficha institucional">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="org-modal-body">
+        <!-- Ruta jerárquica (Breadcrumb) -->
+        <div>
+          <h3 class="org-modal-section-title"><i class="bi bi-signpost-split" aria-hidden="true"></i> Dependencia Jerárquica</h3>
+          <nav id="modalBreadcrumb" class="org-breadcrumb-path" aria-label="Ruta jerárquica del área"></nav>
+        </div>
+
+        <!-- Resolución Exenta -->
+        <div id="modalRexBlock">
+          <h3 class="org-modal-section-title"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Marco Normativo Vigente</h3>
+          <div id="modalRexContent" class="org-rex-detail-box"></div>
+        </div>
+
+        <!-- Sub-dependencias -->
+        <div id="modalChildrenBlock">
+          <h3 class="org-modal-section-title" id="modalChildrenHeading"><i class="bi bi-diagram-2" aria-hidden="true"></i> Dependencias Directas</h3>
+          <div id="modalChildrenList" class="org-modal-children-list"></div>
+        </div>
+      </div>
+
+      <div class="org-modal-footer">
+        <button type="button" class="org-action-btn" id="btnCopyNodeRef">
+          <i class="bi bi-link-45deg" aria-hidden="true"></i>
+          <span>Copiar enlace y referencia</span>
+        </button>
+        <button type="button" class="org-action-btn org-action-btn--primary" id="btnCloseModalFooter">
+          Cerrar ficha
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmación -->
+  <div id="orgToast" class="org-toast" role="status" aria-live="polite">
+    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+    <span id="orgToastText">Acción realizada</span>
+  </div>
+
+  <!-- ========================================================================
+       8. DATOS OFICIALES DEL ORGANIGRAMA (EDICIÓN 1 DIC 2026) Y MOTOR INTERACTIVO
+       ======================================================================== -->
+  <script>
+    /**
+     * MODELO DE DATOS OFICIAL — ORGANIGRAMA SUPERINTENDENCIA DE EDUCACIÓN
+     * Fuente: Documento Oficial PDF "edicion 1 dic 26.pdf"
+     * Para futuras actualizaciones de Resoluciones Exentas, basta editar este objeto.
+     */
+    const ORG_DATA = {
+      normaMarco: {
+        rex: "REX N.° 0631",
+        fecha: "24.08.2018",
+        glosa: "Resolución Exenta N.° 0631, de fecha 24.08.18. Deja sin efecto REX N.° 0867, de 2017 de la Superintendencia de Educación, por razones que indica. Establece la estructura jerárquica: División - Fiscalía, Departamento, Unidad, Coordinación y Oficina."
+      },
+
+      superintendente: {
+        id: "superintendente",
+        nombre: "SUPERINTENDENTE DE EDUCACIÓN",
+        nivel: "autoridad",
+        nivelLabel: "Jefatura Superior del Servicio",
+        icono: "bi-person-badge-fill",
+        color: "var(--rama-direccion)",
+        rex: "Ley N.° 20.529 · REX N.° 0631",
+        rexDetalle: "Jefe Superior del Servicio (Ley N.° 20.529). Estructura jerárquica interna regida por la Resolución Exenta N.° 0631, de fecha 24.08.18, que deja sin efecto REX N.° 0867 de 2017."
+      },
+
+      gabinete: {
+        id: "gabinete",
+        nombre: "GABINETE",
+        nivel: "coordinacion",
+        nivelLabel: "Asesoría Directa",
+        icono: "bi-briefcase-fill",
+        color: "var(--rama-direccion)",
+        parentId: "superintendente",
+        rex: "Dependencia directa",
+        rexDetalle: "Órgano de apoyo y coordinación directa de la Jefatura Superior del Servicio (Superintendente de Educación)."
+      },
+
+      unidadComunicaciones: {
+        id: "u-comunicaciones",
+        nombre: "UNIDAD DE COMUNICACIONES",
+        nivel: "unidad",
+        nivelLabel: "Unidad",
+        icono: "bi-megaphone-fill",
+        color: "var(--rama-direccion)",
+        parentId: "gabinete",
+        rex: "REX N.° 0268 (19.04.22)",
+        rexDetalle: "Resolución Exenta N.° 0268, de fecha 19.04.22. Establece la Unidad de Comunicaciones de la Superintendencia de Educación."
+      },
+
+      staffIzquierdo: {
+        id: "depto-gestion-institucional",
+        nombre: "DEPARTAMENTO DE GESTIÓN INSTITUCIONAL E INNOVACIÓN",
+        nivel: "departamento",
+        nivelLabel: "Departamento",
+        icono: "bi-cpu-fill",
+        color: "var(--rama-direccion)",
+        parentId: "superintendente",
+        rex: "REX N.° 0162 (14.02.25)",
+        rexDetalle: "Resolución Exenta N.° 0162, de fecha 14.02.25. Deja sin efecto REX N.° 885 de 2018, que indica y establece organización y funciones del Departamento de Gestión Institucional e Innovación.",
+        unidades: [
+          {
+            id: "u-control-gestion-dgii",
+            nombre: "UNIDAD DE CONTROL DE GESTIÓN",
+            nivel: "unidad",
+            nivelLabel: "Unidad",
+            icono: "bi-speedometer2"
+          },
+          {
+            id: "u-ciberseguridad",
+            nombre: "UNIDAD DE SEGURIDAD DE LA INFORMACIÓN Y CIBERSEGURIDAD",
+            nivel: "unidad",
+            nivelLabel: "Unidad",
+            icono: "bi-shield-lock-fill"
+          },
+          {
+            id: "u-estadisticas-estudios",
+            nombre: "UNIDAD DE ESTADÍSTICAS Y ESTUDIOS",
+            nivel: "unidad",
+            nivelLabel: "Unidad",
+            icono: "bi-bar-chart-line-fill"
+          }
+        ]
+      },
+
+      staffDerecho: {
+        id: "depto-auditoria",
+        nombre: "DEPARTAMENTO DE AUDITORÍA",
+        nivel: "departamento",
+        nivelLabel: "Departamento",
+        icono: "bi-clipboard-check-fill",
+        color: "var(--rama-direccion)",
+        parentId: "superintendente",
+        rex: "REX N.° 0832 (21.11.18)",
+        rexDetalle: "Resolución Exenta N.° 0832, de fecha 21.11.18. Deja sin efecto REX N.° 0891 de 2017, de la Superintendencia de Educación y establece el Departamento de Auditoría."
+      },
+
+      divisiones: [
+        /* ---------------- 1. COMUNICACIONES Y DENUNCIAS ---------------- */
+        {
+          id: "div-comunicaciones-denuncias",
+          nombre: "DIVISIÓN DE COMUNICACIONES Y DENUNCIAS",
+          nombreCorto: "Comunicaciones y Denuncias",
+          nivel: "division",
+          nivelLabel: "División",
+          icono: "bi-chat-left-text-fill",
+          color: "var(--rama-comunicaciones)",
+          rex: "REX N.° 0801 (30.11.26)",
+          rexDetalle: "Resolución Exenta N.° 0801, de fecha 30.11.26. Deja sin efecto REX N.° 0433 de 2026 y dispone la estructura interna de la División de Comunicaciones y Denuncias.",
+          staff: [
+            {
+              id: "coord-cg-dcd",
+              nombre: "COORDINACIÓN DE CONTROL DE GESTIÓN",
+              nivel: "coordinacion",
+              nivelLabel: "Coordinación",
+              icono: "bi-sliders",
+              subNodos: [
+                {
+                  id: "u-seg-gestion-dcd",
+                  nombre: "UNIDAD DE SEGUIMIENTO DE LA GESTIÓN",
+                  nivel: "unidad",
+                  nivelLabel: "Unidad",
+                  icono: "bi-graph-up-arrow"
+                }
+              ]
+            }
+          ],
+          departamentos: [
+            {
+              id: "depto-denuncias",
+              nombre: "DEPARTAMENTO DE DENUNCIAS",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-exclamation-diamond-fill",
+              unidades: [
+                { id: "u-denuncias", nombre: "UNIDAD DE DENUNCIAS", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-analisis-juridico", nombre: "UNIDAD DE ANÁLISIS JURÍDICO", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-gestion-datos", nombre: "UNIDAD DE GESTIÓN DE DATOS", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            },
+            {
+              id: "depto-promocion-derechos",
+              nombre: "DEPARTAMENTO DE PROMOCIÓN Y RESGUARDO DE DERECHOS EDUCACIONALES",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-people-fill",
+              unidades: [
+                { id: "u-gcc", nombre: "UNIDAD DE GESTIÓN COLABORATIVA DE CONFLICTOS", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-promocion-derechos", nombre: "UNIDAD DE PROMOCIÓN DE DERECHOS EDUCACIONALES", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-resguardo-derechos", nombre: "UNIDAD DE RESGUARDO DE DERECHOS EDUCACIONALES", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-siac", nombre: "UNIDAD DE SISTEMA INTEGRAL DE ATENCIÓN CIUDADANA", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            }
+          ]
+        },
+
+        /* ---------------- 2. DIVISIÓN DE FISCALÍA ---------------- */
+        {
+          id: "div-fiscalia",
+          nombre: "DIVISIÓN DE FISCALÍA",
+          nombreCorto: "Fiscalía",
+          nivel: "division",
+          nivelLabel: "División - Fiscalía",
+          icono: "bi-bank2",
+          color: "var(--rama-fiscalia)",
+          rex: "REX N.° 0726 (23.10.26)",
+          rexDetalle: "Resolución Exenta N.° 0726, de fecha 23.10.26. Deja sin efecto REX N.° 0740 de 2025, y establece nueva estructura y organización funcional interna de la División de Fiscalía.",
+          staff: [
+            {
+              id: "coord-op-fiscalia",
+              nombre: "COORDINACIÓN OPERACIONAL INTERDEPARTAMENTAL",
+              nivel: "coordinacion",
+              nivelLabel: "Coordinación",
+              icono: "bi-diagram-2-fill",
+              subNodos: [
+                {
+                  id: "u-seg-gestion-fiscalia",
+                  nombre: "UNIDAD DE SEGUIMIENTO DE LA GESTIÓN",
+                  nivel: "unidad",
+                  nivelLabel: "Unidad",
+                  icono: "bi-graph-up-arrow"
+                }
+              ]
+            }
+          ],
+          departamentos: [
+            {
+              id: "depto-normativo",
+              nombre: "DEPARTAMENTO NORMATIVO",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-journal-text",
+              unidades: [
+                { id: "u-procesos-judiciales", nombre: "UNIDAD DE PROCESOS JUDICIALES", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-normativa", nombre: "UNIDAD NORMATIVA", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            },
+            {
+              id: "depto-juridico",
+              nombre: "DEPARTAMENTO JURÍDICO",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-shield-shaded",
+              unidades: [
+                { id: "u-actos-contratacion", nombre: "UNIDAD DE ACTOS Y CONTRATACIÓN ADMINISTRATIVA", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-transparencia-probidad", nombre: "UNIDAD DE TRANSPARENCIA Y PROBIDAD ADMINISTRATIVA", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            },
+            {
+              id: "depto-pae",
+              nombre: "DEPARTAMENTO DE PROCEDIMIENTOS ADMINISTRATIVOS EDUCACIONALES",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-file-earmark-ruled-fill",
+              unidades: [
+                { id: "u-pas", nombre: "UNIDAD DE PROCEDIMIENTOS ADMINISTRATIVOS SANCIONATORIOS", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-paga", nombre: "UNIDAD DE PROCEDIMIENTOS ADMINISTRATIVOS DE GENERAL APLICACIÓN", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            }
+          ]
+        },
+
+        /* ---------------- 3. DIVISIÓN DE FISCALIZACIÓN ---------------- */
+        {
+          id: "div-fiscalizacion",
+          nombre: "DIVISIÓN DE FISCALIZACIÓN",
+          nombreCorto: "Fiscalización",
+          nivel: "division",
+          nivelLabel: "División",
+          icono: "bi-search-heart-fill",
+          color: "var(--rama-fiscalizacion)",
+          rex: "REX N.° 0147 (19.02.26)",
+          rexDetalle: "Resolución Exenta N.° 0147, de fecha 19.02.26. Deja sin efecto REX N.° 421 de 2023 y dispone nueva organización interna de la División de Fiscalización.",
+          staff: [
+            {
+              id: "coord-cg-fisc",
+              nombre: "COORDINACIÓN DE CONTROL DE GESTIÓN",
+              nivel: "coordinacion",
+              nivelLabel: "Coordinación",
+              icono: "bi-sliders",
+              subNodos: []
+            }
+          ],
+          departamentos: [
+            {
+              id: "depto-fisc-procesos",
+              nombre: "DEPARTAMENTO DE FISCALIZACIÓN DE PROCESOS EDUCATIVOS",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-mortarboard-fill",
+              unidades: [
+                { id: "u-fisc-normativa", nombre: "UNIDAD DE FISCALIZACIÓN NORMATIVA", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-fisc-uso-recursos", nombre: "UNIDAD DE FISCALIZACIÓN DE USO DE RECURSOS", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            },
+            {
+              id: "depto-transparencia-financiera",
+              nombre: "DEPARTAMENTO DE TRANSPARENCIA FINANCIERA",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-cash-coin",
+              unidades: [
+                { id: "u-operaciones", nombre: "UNIDAD DE OPERACIONES", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-proyectos-innovacion", nombre: "UNIDAD DE PROYECTOS E INNOVACIÓN", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-admin-provisional", nombre: "UNIDAD DE ADMINISTRADOR PROVISIONAL Y MONITOREO", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            },
+            {
+              id: "depto-metodologia-analisis",
+              nombre: "DEPARTAMENTO DE METODOLOGÍA Y ANÁLISIS DE INFORMACIÓN",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-pie-chart-fill",
+              unidades: [
+                { id: "u-inteligencia-negocios", nombre: "UNIDAD DE INTELIGENCIA DE NEGOCIOS", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-analisis-estadisticas", nombre: "UNIDAD DE ANÁLISIS Y ESTADÍSTICAS", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            }
+          ]
+        },
+
+        /* ---------------- 4. DIVISIÓN DE ADMINISTRACIÓN GENERAL ---------------- */
+        {
+          id: "div-administracion-general",
+          nombre: "DIVISIÓN DE ADMINISTRACIÓN GENERAL",
+          nombreCorto: "Administración General",
+          nivel: "division",
+          nivelLabel: "División",
+          icono: "bi-building-gear",
+          color: "var(--rama-dag)",
+          rex: "REX N.° 0624 (08.09.26)",
+          rexDetalle: "Resolución Exenta N.° 0624, de fecha 08.09.26. Deja sin efecto REX N.° 0103 de 2026 y establece la nueva estructura y organización interna de la División Administración General.",
+          staff: [
+            {
+              id: "coord-op-procesos-dag",
+              nombre: "COORDINACIÓN OPERACIONAL Y PROCESOS",
+              nivel: "coordinacion",
+              nivelLabel: "Coordinación",
+              icono: "bi-gear-wide-connected",
+              subNodos: []
+            }
+          ],
+          departamentos: [
+            {
+              id: "depto-finanzas",
+              nombre: "DEPARTAMENTO DE FINANZAS",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-calculator-fill",
+              unidades: [
+                { id: "u-presupuesto", nombre: "UNIDAD DE PRESUPUESTO", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-contabilidad", nombre: "UNIDAD DE CONTABILIDAD", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-tesoreria", nombre: "UNIDAD DE TESORERÍA", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            },
+            {
+              id: "depto-administracion",
+              nombre: "DEPARTAMENTO DE ADMINISTRACIÓN",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-archive-fill",
+              unidades: [
+                { id: "u-adquisiciones", nombre: "UNIDAD DE ADQUISICIONES", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-servicios-generales", nombre: "UNIDAD DE SERVICIOS GENERALES", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "of-partes-archivo", nombre: "OFICINA DE PARTES Y ARCHIVO", nivel: "oficina", nivelLabel: "Oficina" }
+              ]
+            },
+            {
+              id: "depto-personas",
+              nombre: "DEPARTAMENTO DE GESTIÓN Y DESARROLLO DE PERSONAS",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-person-hearts",
+              unidades: [
+                { id: "u-gestion-personas", nombre: "UNIDAD DE GESTIÓN DE PERSONAS", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-desarrollo-personas", nombre: "UNIDAD DE DESARROLLO DE PERSONAS", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-remuneraciones", nombre: "UNIDAD DE REMUNERACIONES", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "of-bienestar", nombre: "OFICINA DE BIENESTAR", nivel: "oficina", nivelLabel: "Oficina" }
+              ]
+            },
+            {
+              id: "depto-ti",
+              nombre: "DEPARTAMENTO DE TECNOLOGÍA E INFORMACIÓN",
+              nivel: "departamento",
+              nivelLabel: "Departamento",
+              icono: "bi-hdd-network-fill",
+              unidades: [
+                { id: "u-arquitectura-desarrollo", nombre: "UNIDAD DE ARQUITECTURA, DESARROLLO Y MANTENCIÓN", nivel: "unidad", nivelLabel: "Unidad" },
+                { id: "u-infraestructura-soporte", nombre: "UNIDAD DE INFRAESTRUCTURA TECNOLÓGICA Y SOPORTE A USUARIOS", nivel: "unidad", nivelLabel: "Unidad" }
+              ]
+            }
+          ]
+        },
+
+        /* ---------------- 5. INTENDENCIA DE EDUCACIÓN PARVULARIA ---------------- */
+        {
+          id: "intendencia-parvularia",
+          nombre: "INTENDENCIA DE EDUCACIÓN PARVULARIA",
+          nombreCorto: "Ed. Parvularia",
+          nivel: "division",
+          nivelLabel: "Intendencia",
+          icono: "bi-stars",
+          color: "var(--rama-parvularia)",
+          rex: "REX N.° 0751 (2026)",
+          rexDetalle: "Resolución Exenta N.° 0751. Deja sin efecto REX N.° 0047 de 2026, de la Superintendencia de Educación y establece la nueva estructura funcional y organización interna de la Intendencia de Educación Parvularia.",
+          staff: [
+            {
+              id: "coord-op-interunidades",
+              nombre: "COORDINACIÓN OPERACIONAL INTERUNIDADES",
+              nivel: "coordinacion",
+              nivelLabel: "Coordinación",
+              icono: "bi-diagram-2-fill",
+              subNodos: []
+            }
+          ],
+          departamentos: [],
+          unidadesDirectas: [
+            { id: "u-tecnica-educativa", nombre: "UNIDAD TÉCNICA EDUCATIVA", nivel: "unidad", nivelLabel: "Unidad" },
+            { id: "u-tecnica-juridica", nombre: "UNIDAD TÉCNICA JURÍDICA", nivel: "unidad", nivelLabel: "Unidad" },
+            { id: "u-estudios-gestion-iep", nombre: "UNIDAD DE ESTUDIOS Y GESTIÓN", nivel: "unidad", nivelLabel: "Unidad" }
+          ]
+        }
+      ],
+
+      /* ---------------- 6. DIRECCIONES REGIONALES ---------------- */
+      direccionesRegionales: {
+        id: "direcciones-regionales",
+        nombre: "DIRECCIONES REGIONALES",
+        nombreCorto: "Direcciones Regionales",
+        nivel: "division",
+        nivelLabel: "Nivel Desconcentrado",
+        icono: "bi-geo-alt-fill",
+        color: "var(--rama-regional)",
+        rex: "REX N.° 0487 (24.06.26)",
+        rexDetalle: "Resolución Exenta N.° 0487, de fecha 24.06.26. Deja sin efecto REX N.° 0133 de 2026. Dispone nueva estructura y organización interna de las Direcciones Regionales de la Superintendencia de Educación.",
+        dependencias: [
+          {
+            id: "u-comunicaciones-denuncias-reg",
+            nombre: "UNIDAD DE COMUNICACIONES Y DENUNCIAS REGIONAL",
+            nivel: "unidad",
+            nivelLabel: "Unidad Regional",
+            color: "var(--rama-comunicaciones)",
+            icono: "bi-chat-left-text-fill"
+          },
+          {
+            id: "u-fiscalizacion-reg",
+            nombre: "UNIDAD DE FISCALIZACIÓN REGIONAL",
+            nivel: "unidad",
+            nivelLabel: "Unidad Regional",
+            color: "var(--rama-fiscalizacion)",
+            icono: "bi-search-heart-fill"
+          },
+          {
+            id: "u-juridica-reg",
+            nombre: "UNIDAD JURÍDICA REGIONAL",
+            nivel: "unidad",
+            nivelLabel: "Unidad Regional",
+            color: "var(--rama-fiscalia)",
+            icono: "bi-bank2"
+          },
+          {
+            id: "coord-admin-reg",
+            nombre: "COORDINACIÓN DE ADMINISTRACIÓN REGIONAL",
+            nivel: "coordinacion",
+            nivelLabel: "Coordinación Regional",
+            color: "var(--rama-dag)",
+            icono: "bi-building-gear"
+          },
+          {
+            id: "coord-sec-tecnica-iep-reg",
+            nombre: "COORDINACIÓN DE SECRETARÍA TÉCNICA REGIONAL DE LA INTENDENCIA DE EDUCACIÓN PARVULARIA",
+            nivel: "coordinacion",
+            nivelLabel: "Coordinación Regional",
+            color: "var(--rama-parvularia)",
+            icono: "bi-stars"
+          }
+        ]
+      }
+    };
+
+    /* ========================================================================
+       INDEXACIÓN PLANA PARA BÚSQUEDA, MODAL Y NAVEGACIÓN JERÁRQUICA
+       ======================================================================== */
+    const NODE_INDEX = new Map();
+
+    function registerNode(node) {
+      NODE_INDEX.set(node.id, node);
+    }
+
+    function buildIndex() {
+      NODE_INDEX.clear();
+
+      // Superintendente
+      const superChildren = [
+        ORG_DATA.gabinete.id,
+        ORG_DATA.staffIzquierdo.id,
+        ORG_DATA.staffDerecho.id,
+        ...ORG_DATA.divisiones.map(d => d.id),
+        ORG_DATA.direccionesRegionales.id
+      ];
+      registerNode({
+        ...ORG_DATA.superintendente,
+        parentId: null,
+        childrenIds: superChildren
+      });
+
+      // Gabinete y Comunicaciones
+      registerNode({
+        ...ORG_DATA.gabinete,
+        parentId: ORG_DATA.superintendente.id,
+        childrenIds: [ORG_DATA.unidadComunicaciones.id]
+      });
+      registerNode({
+        ...ORG_DATA.unidadComunicaciones,
+        parentId: ORG_DATA.gabinete.id,
+        childrenIds: []
+      });
+
+      // Staff Izquierdo (Gestión Institucional e Innovación)
+      registerNode({
+        ...ORG_DATA.staffIzquierdo,
+        parentId: ORG_DATA.superintendente.id,
+        childrenIds: ORG_DATA.staffIzquierdo.unidades.map(u => u.id)
+      });
+      ORG_DATA.staffIzquierdo.unidades.forEach(u => {
+        registerNode({
+          ...u,
+          color: ORG_DATA.staffIzquierdo.color,
+          parentId: ORG_DATA.staffIzquierdo.id,
+          rex: ORG_DATA.staffIzquierdo.rex,
+          rexDetalle: ORG_DATA.staffIzquierdo.rexDetalle,
+          childrenIds: []
+        });
+      });
+
+      // Staff Derecho (Auditoría)
+      registerNode({
+        ...ORG_DATA.staffDerecho,
+        parentId: ORG_DATA.superintendente.id,
+        childrenIds: []
+      });
+
+      // 5 Grandes Divisiones / Intendencia
+      ORG_DATA.divisiones.forEach(div => {
+        const divChildren = [];
+        div.staff.forEach(s => divChildren.push(s.id));
+        div.departamentos.forEach(d => divChildren.push(d.id));
+        if (div.unidadesDirectas) div.unidadesDirectas.forEach(u => divChildren.push(u.id));
+
+        registerNode({
+          ...div,
+          parentId: ORG_DATA.superintendente.id,
+          childrenIds: divChildren
+        });
+
+        div.staff.forEach(s => {
+          registerNode({
+            ...s,
+            color: div.color,
+            parentId: div.id,
+            rex: div.rex,
+            rexDetalle: div.rexDetalle,
+            childrenIds: (s.subNodos || []).map(sn => sn.id)
+          });
+          (s.subNodos || []).forEach(sn => {
+            registerNode({
+              ...sn,
+              color: div.color,
+              parentId: s.id,
+              rex: div.rex,
+              rexDetalle: div.rexDetalle,
+              childrenIds: []
+            });
+          });
+        });
+
+        div.departamentos.forEach(dep => {
+          registerNode({
+            ...dep,
+            color: div.color,
+            parentId: div.id,
+            rex: div.rex,
+            rexDetalle: div.rexDetalle,
+            childrenIds: dep.unidades.map(u => u.id)
+          });
+          dep.unidades.forEach(u => {
+            registerNode({
+              ...u,
+              icono: u.nivel === "oficina" ? "bi-folder2-open" : "bi-person-fill",
+              color: u.nivel === "oficina" ? "#d97706" : div.color,
+              parentId: dep.id,
+              rex: div.rex,
+              rexDetalle: div.rexDetalle,
+              childrenIds: []
+            });
+          });
+        });
+
+        if (div.unidadesDirectas) {
+          div.unidadesDirectas.forEach(u => {
+            registerNode({
+              ...u,
+              icono: "bi-person-fill",
+              color: div.color,
+              parentId: div.id,
+              rex: div.rex,
+              rexDetalle: div.rexDetalle,
+              childrenIds: []
+            });
+          });
+        }
+      });
+
+      // Direcciones Regionales
+      const dr = ORG_DATA.direccionesRegionales;
+      registerNode({
+        ...dr,
+        parentId: ORG_DATA.superintendente.id,
+        childrenIds: dr.dependencias.map(d => d.id)
+      });
+      dr.dependencias.forEach(dep => {
+        registerNode({
+          ...dep,
+          parentId: dr.id,
+          rex: dr.rex,
+          rexDetalle: dr.rexDetalle,
+          childrenIds: []
+        });
+      });
+    }
+
+    /* ========================================================================
+       UTILIDADES DE NORMALIZACIÓN Y ESTADÍSTICAS
+       ======================================================================== */
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function levelBadgeClass(nivel) {
+      switch (nivel) {
+        case "division":
+        case "autoridad":
+          return "org-level-tag--division";
+        case "departamento":
+          return "org-level-tag--depto";
+        case "coordinacion":
+          return "org-level-tag--coordinacion";
+        case "oficina":
+          return "org-level-tag--oficina";
+        default:
+          return "org-level-tag--unidad";
+      }
+    }
+
+    function renderHeroStats() {
+      let divs = 0, deptos = 0, unidades = 0, coords = 0, oficinas = 0;
+      NODE_INDEX.forEach(n => {
+        if (n.nivel === "division") divs++;
+        else if (n.nivel === "departamento") deptos++;
+        else if (n.nivel === "unidad") unidades++;
+        else if (n.nivel === "coordinacion") coords++;
+        else if (n.nivel === "oficina") oficinas++;
+      });
+
+      document.getElementById("heroStats").innerHTML = `
+        <span class="org-stat-chip"><strong>${divs}</strong> Divisiones / Regionales</span>
+        <span class="org-stat-chip"><strong>${deptos}</strong> Departamentos</span>
+        <span class="org-stat-chip"><strong>${unidades}</strong> Unidades</span>
+        <span class="org-stat-chip"><strong>${coords}</strong> Coordinaciones</span>
+        <span class="org-stat-chip"><strong>${oficinas}</strong> Oficinas</span>
+      `;
+    }
+
+    /* ========================================================================
+       RENDERIZADO DE TARJETA DE NODO REUTILIZABLE
+       ======================================================================== */
+    function createNodeCardHTML(nodeId, options = {}) {
+      const node = NODE_INDEX.get(nodeId);
+      if (!node) return "";
+      const {
+        extraClass = "",
+        avatarClass = "",
+        showRex = false,
+        toggleTarget = null,
+        toggleLabel = ""
+      } = options;
+
+      const isOficina = node.nivel === "oficina";
+      const classes = [
+        "org-node-card",
+        extraClass,
+        isOficina ? "org-node-card--oficina" : ""
+      ].filter(Boolean).join(" ");
+
+      const rexHTML = showRex && node.rex
+        ? `<span class="org-rex-pill" title="Resolución Exenta vigente"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> ${node.rex}</span>`
+        : "";
+
+      const toggleHTML = toggleTarget
+        ? `<button type="button" class="org-toggle-btn" data-toggle-target="${toggleTarget}" aria-expanded="true" title="Expandir o contraer sub-unidades">
+             <i class="bi bi-chevron-down" aria-hidden="true"></i>
+             <span>${toggleLabel}</span>
+           </button>`
+        : "";
+
+      return `
+        <div
+          class="${classes}"
+          style="--node-accent: ${node.color};"
+          data-node-id="${node.id}"
+          data-level="${node.nivel}"
+          tabindex="0"
+          role="button"
+          aria-label="Ver detalles de ${node.nombre} (${node.nivelLabel})"
+        >
+          <div class="org-node-top">
+            <span class="org-node-avatar ${avatarClass}" aria-hidden="true">
+              <i class="bi ${node.icono || 'bi-person-fill'}"></i>
+            </span>
+            <div class="org-node-text">
+              <div class="org-node-title">${node.nombre}</div>
+            </div>
+          </div>
+          <div class="org-node-meta">
+            <span class="org-level-tag ${levelBadgeClass(node.nivel)}">${node.nivelLabel}</span>
+            ${rexHTML}
+            ${toggleHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       RENDERIZADO: MODO A (VISTA COMPLETA EN ÁRBOL)
+       ======================================================================== */
+    function renderTreeView() {
+      const container = document.getElementById("treeViewContainer");
+
+      // 1. Nivel Superior: Superintendente + Gabinete + Staff Directo
+      const topHTML = `
+        <section class="org-top-tier" aria-label="Dirección Nacional y Unidades Asesoras">
+          <!-- Superintendente -->
+          <div class="org-super-wrap">
+            ${createNodeCardHTML(ORG_DATA.superintendente.id, {
+              extraClass: "org-node-card--super",
+              showRex: true
+            })}
+          </div>
+
+          <div class="org-vline" aria-hidden="true"></div>
+
+          <!-- Gabinete + Unidad de Comunicaciones -->
+          <div class="org-gabinete-row">
+            <div class="org-gabinete-empty" aria-hidden="true"></div>
+            <div class="org-gabinete-center">
+              ${createNodeCardHTML(ORG_DATA.gabinete.id, { avatarClass: "org-node-avatar--sm" })}
+            </div>
+            <div class="org-gabinete-right">
+              <div class="org-hline-connector" aria-hidden="true"></div>
+              ${createNodeCardHTML(ORG_DATA.unidadComunicaciones.id, {
+                avatarClass: "org-node-avatar--sm",
+                showRex: true
+              })}
+            </div>
+          </div>
+
+          <div class="org-vline org-vline--short" aria-hidden="true"></div>
+
+          <!-- Staff Izquierdo (Depto Gestión Institucional e Innovación) + Eje Central + Staff Derecho (Auditoría) -->
+          <div class="org-staff-row">
+            <div class="org-staff-left">
+              <div class="org-staff-left-main">
+                <div class="org-staff-left-box">
+                  ${createNodeCardHTML(ORG_DATA.staffIzquierdo.id, {
+                    showRex: true,
+                    toggleTarget: "staff-dgii-children",
+                    toggleLabel: "3 unidades"
+                  })}
+                </div>
+                <div class="org-hline-connector" aria-hidden="true"></div>
+              </div>
+              <div id="staff-dgii-children" class="org-staff-children">
+                ${ORG_DATA.staffIzquierdo.unidades.map(u =>
+                  createNodeCardHTML(u.id, { extraClass: "org-node-card--unit", avatarClass: "org-node-avatar--sm" })
+                ).join("")}
+              </div>
+            </div>
+
+            <div class="org-staff-spine" aria-hidden="true"></div>
+
+            <div class="org-staff-right">
+              <div class="org-hline-connector" aria-hidden="true"></div>
+              ${createNodeCardHTML(ORG_DATA.staffDerecho.id, { showRex: true })}
+            </div>
+          </div>
+        </section>
+      `;
+
+      // 2. Rama Troncal: 5 Grandes Divisiones e Intendencia
+      const divisionsHTML = `
+        <section class="org-trunk-bar" aria-label="Divisiones Nacionales e Intendencia">
+          <div class="org-divisions-grid">
+            ${ORG_DATA.divisiones.map(div => {
+              const totalSub = div.departamentos.length > 0
+                ? `${div.departamentos.length} deptos`
+                : `${(div.unidadesDirectas || []).length} unidades`;
+
+              const staffHTML = div.staff.length ? `
+                <div class="org-div-staff-group">
+                  <span class="org-sub-label"><i class="bi bi-sliders2" aria-hidden="true"></i> Coordinación / Apoyo</span>
+                  ${div.staff.map(s => `
+                    ${createNodeCardHTML(s.id, { extraClass: "org-node-card--unit", avatarClass: "org-node-avatar--sm org-node-avatar--muted" })}
+                    ${(s.subNodos || []).map(sn => `
+                      <div class="org-unit-list" style="margin-top:2px;">
+                        ${createNodeCardHTML(sn.id, { extraClass: "org-node-card--unit", avatarClass: "org-node-avatar--sm org-node-avatar--muted" })}
+                      </div>
+                    `).join("")}
+                  `).join("")}
+                </div>
+              ` : "";
+
+              const deptosHTML = div.departamentos.map(dep => `
+                <div class="org-depto-group">
+                  ${createNodeCardHTML(dep.id, {
+                    extraClass: "org-node-card--depto",
+                    avatarClass: "org-node-avatar--sm",
+                    toggleTarget: `units-${dep.id}`,
+                    toggleLabel: `${dep.unidades.length}`
+                  })}
+                  <div id="units-${dep.id}" class="org-unit-list">
+                    ${dep.unidades.map(u =>
+                      createNodeCardHTML(u.id, {
+                        extraClass: "org-node-card--unit",
+                        avatarClass: "org-node-avatar--sm org-node-avatar--muted"
+                      })
+                    ).join("")}
+                  </div>
+                </div>
+              `).join("");
+
+              const directUnitsHTML = div.unidadesDirectas ? `
+                <div class="org-depto-group">
+                  <span class="org-sub-label"><i class="bi bi-diagram-2" aria-hidden="true"></i> Unidades Directas</span>
+                  <div class="org-unit-list" style="margin-left:4px;">
+                    ${div.unidadesDirectas.map(u =>
+                      createNodeCardHTML(u.id, {
+                        extraClass: "org-node-card--unit",
+                        avatarClass: "org-node-avatar--sm org-node-avatar--muted"
+                      })
+                    ).join("")}
+                  </div>
+                </div>
+              ` : "";
+
+              return `
+                <article class="org-division-col" style="--div-color: ${div.color};" aria-label="${div.nombre}">
+                  ${createNodeCardHTML(div.id, {
+                    extraClass: "org-node-card--division",
+                    showRex: true,
+                    toggleTarget: `body-${div.id}`,
+                    toggleLabel: totalSub
+                  })}
+                  <div id="body-${div.id}" class="org-division-body">
+                    ${staffHTML}
+                    ${deptosHTML}
+                    ${directUnitsHTML}
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+
+      // 3. Bloque de Direcciones Regionales
+      const dr = ORG_DATA.direccionesRegionales;
+      const regionalHTML = `
+        <section class="org-regional-section" aria-label="Direcciones Regionales de la Superintendencia de Educación">
+          <div class="org-regional-connector" aria-hidden="true"></div>
+          <div class="org-regional-box">
+            <div class="org-regional-header">
+              <div class="org-regional-head-card">
+                ${createNodeCardHTML(dr.id, {
+                  extraClass: "org-node-card--division",
+                  showRex: true
+                })}
+              </div>
+              <div style="max-width: 580px; font-size: 0.84rem; color: var(--texto-claro); line-height: 1.45;">
+                <strong style="color: var(--gob-azul-oscuro);">Estructura Desconcentrada Territorial:</strong>
+                ${dr.rexDetalle}
+              </div>
+            </div>
+            <div class="org-regional-grid">
+              ${dr.dependencias.map(dep =>
+                createNodeCardHTML(dep.id, { avatarClass: "org-node-avatar--sm" })
+              ).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+
+      container.innerHTML = topHTML + divisionsHTML + regionalHTML;
+    }
+
+    /* ========================================================================
+       RENDERIZADO: MODO B (EXPLORADOR ENFOQUE POR DIVISIÓN)
+       ======================================================================== */
+    let activeFocusId = ORG_DATA.divisiones[0].id;
+
+    function getFocusAreas() {
+      return [
+        {
+          id: "direccion-nacional",
+          nombreCorto: "Dirección Nacional y Staff",
+          color: "var(--rama-direccion)",
+          icono: "bi-person-badge-fill"
+        },
+        ...ORG_DATA.divisiones.map(d => ({
+          id: d.id,
+          nombreCorto: d.nombreCorto,
+          color: d.color,
+          icono: d.icono
+        })),
+        {
+          id: ORG_DATA.direccionesRegionales.id,
+          nombreCorto: "Direcciones Regionales",
+          color: ORG_DATA.direccionesRegionales.color,
+          icono: ORG_DATA.direccionesRegionales.icono
+        }
+      ];
+    }
+
+    function renderFocusView() {
+      const tabsBar = document.getElementById("focusTabsBar");
+      const panel = document.getElementById("focusPanelContent");
+      const areas = getFocusAreas();
+
+      tabsBar.innerHTML = areas.map(a => `
+        <button
+          type="button"
+          role="tab"
+          class="org-focus-tab ${a.id === activeFocusId ? 'active' : ''}"
+          style="--tab-color: ${a.color};"
+          data-focus-id="${a.id}"
+          aria-selected="${a.id === activeFocusId ? 'true' : 'false'}"
+        >
+          <i class="bi ${a.icono}" aria-hidden="true"></i>
+          <span>${a.nombreCorto}</span>
+        </button>
+      `).join("");
+
+      tabsBar.querySelectorAll(".org-focus-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFocusId = btn.dataset.focusId;
+          renderFocusView();
+          applySearchAndFilters();
+        });
+      });
+
+      // Contenido del panel según el área seleccionada
+      if (activeFocusId === "direccion-nacional") {
+        panel.innerHTML = `
+          <div class="org-focus-panel" style="--focus-color: var(--rama-direccion);">
+            <div class="org-focus-header">
+              <div>
+                <h2 class="org-focus-title">Dirección Nacional y Órganos de Staff</h2>
+                <div class="org-rex-callout">
+                  <strong>Marco General:</strong> ${ORG_DATA.normaMarco.glosa}
+                </div>
+              </div>
+            </div>
+            <div class="org-focus-deptos-grid">
+              <div class="org-depto-group">
+                ${createNodeCardHTML(ORG_DATA.superintendente.id, { extraClass: "org-node-card--super", showRex: true })}
+                <div class="org-unit-list">
+                  ${createNodeCardHTML(ORG_DATA.gabinete.id, { avatarClass: "org-node-avatar--sm" })}
+                  ${createNodeCardHTML(ORG_DATA.unidadComunicaciones.id, { avatarClass: "org-node-avatar--sm", showRex: true })}
+                </div>
+              </div>
+              <div class="org-depto-group">
+                ${createNodeCardHTML(ORG_DATA.staffIzquierdo.id, { extraClass: "org-node-card--depto", showRex: true })}
+                <div class="org-unit-list">
+                  ${ORG_DATA.staffIzquierdo.unidades.map(u => createNodeCardHTML(u.id, { extraClass: "org-node-card--unit", avatarClass: "org-node-avatar--sm" })).join("")}
+                </div>
+              </div>
+              <div class="org-depto-group">
+                ${createNodeCardHTML(ORG_DATA.staffDerecho.id, { extraClass: "org-node-card--depto", showRex: true })}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeFocusId === ORG_DATA.direccionesRegionales.id) {
+        const dr = ORG_DATA.direccionesRegionales;
+        panel.innerHTML = `
+          <div class="org-focus-panel" style="--focus-color: ${dr.color};">
+            <div class="org-focus-header">
+              <div>
+                <h2 class="org-focus-title">${dr.nombre}</h2>
+                <div class="org-rex-callout">
+                  <strong>${dr.rex}:</strong> ${dr.rexDetalle}
+                </div>
+              </div>
+            </div>
+            <div class="org-focus-deptos-grid">
+              ${dr.dependencias.map(dep => createNodeCardHTML(dep.id)).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        const div = ORG_DATA.divisiones.find(d => d.id === activeFocusId) || ORG_DATA.divisiones[0];
+        const staffBlock = div.staff.length ? `
+          <div style="margin-bottom: 18px;">
+            <span class="org-sub-label" style="margin-bottom: 8px;"><i class="bi bi-sliders2" aria-hidden="true"></i> Coordinación / Apoyo Directo a la División</span>
+            <div class="org-focus-deptos-grid">
+              ${div.staff.map(s => `
+                <div class="org-depto-group">
+                  ${createNodeCardHTML(s.id, { avatarClass: "org-node-avatar--sm" })}
+                  ${(s.subNodos || []).length ? `
+                    <div class="org-unit-list">
+                      ${s.subNodos.map(sn => createNodeCardHTML(sn.id, { extraClass: "org-node-card--unit", avatarClass: "org-node-avatar--sm org-node-avatar--muted" })).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        const deptosBlock = div.departamentos.length ? `
+          <span class="org-sub-label" style="margin-bottom: 10px;"><i class="bi bi-diagram-3" aria-hidden="true"></i> Departamentos y Unidades Dependientes</span>
+          <div class="org-focus-deptos-grid">
+            ${div.departamentos.map(dep => `
+              <div class="org-depto-group">
+                ${createNodeCardHTML(dep.id, { extraClass: "org-node-card--depto", avatarClass: "org-node-avatar--sm" })}
+                <div class="org-unit-list">
+                  ${dep.unidades.map(u => createNodeCardHTML(u.id, { extraClass: "org-node-card--unit", avatarClass: "org-node-avatar--sm org-node-avatar--muted" })).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : `
+          <span class="org-sub-label" style="margin-bottom: 10px;"><i class="bi bi-diagram-2" aria-hidden="true"></i> Unidades Directas</span>
+          <div class="org-focus-deptos-grid">
+            ${(div.unidadesDirectas || []).map(u => createNodeCardHTML(u.id, { avatarClass: "org-node-avatar--sm" })).join("")}
+          </div>
+        `;
+
+        panel.innerHTML = `
+          <div class="org-focus-panel" style="--focus-color: ${div.color};">
+            <div class="org-focus-header">
+              <div>
+                <h2 class="org-focus-title" style="color: ${div.color};">${div.nombre}</h2>
+                <div class="org-rex-callout">
+                  <strong>${div.rex}:</strong> ${div.rexDetalle}
+                </div>
+              </div>
+              <button type="button" class="org-action-btn" onclick="openNodeModal('${div.id}')">
+                <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Ver ficha completa
+              </button>
+            </div>
+            ${staffBlock}
+            ${deptosBlock}
+          </div>
+        `;
+      }
+    }
+
+    /* ========================================================================
+       INTERACCIÓN: EXPANDIR/CONTRAER, BUSCADOR Y FILTROS
+       ======================================================================== */
+    let currentFilter = "all";
+    let currentQuery = "";
+
+    function setCollapseState(expandAll) {
+      document.querySelectorAll("[data-toggle-target]").forEach(btn => {
+        const target = document.getElementById(btn.dataset.toggleTarget);
+        if (!target) return;
+        target.classList.toggle("is-collapsed", !expandAll);
+        btn.setAttribute("aria-expanded", expandAll ? "true" : "false");
+      });
+    }
+
+    function applySearchAndFilters() {
+      const q = normalizeText(currentQuery.trim());
+      const isSearching = q.length > 0;
+      const isFiltering = currentFilter !== "all";
+      const statusEl = document.getElementById("searchStatus");
+
+      // Si hay búsqueda activa, expandimos ramas para asegurar visibilidad de resultados
+      if (isSearching || isFiltering) {
+        setCollapseState(true);
+      }
+
+      const cards = document.querySelectorAll(".org-node-card[data-node-id]");
+      let matchedNodeIds = new Set();
+
+      cards.forEach(card => {
+        const node = NODE_INDEX.get(card.dataset.nodeId);
+        if (!node) return;
+
+        const haystack = normalizeText(
+          `${node.nombre} ${node.nivelLabel} ${node.rex || ""} ${node.rexDetalle || ""}`
+        );
+
+        const matchesQuery = !isSearching || haystack.includes(q);
+        const matchesFilter = !isFiltering || node.nivel === currentFilter || (currentFilter === "division" && node.nivel === "autoridad");
+
+        card.classList.remove("is-match", "is-dimmed");
+
+        if (isSearching || isFiltering) {
+          if (matchesQuery && matchesFilter) {
+            card.classList.add("is-match");
+            matchedNodeIds.add(node.id);
+          } else {
+            card.classList.add("is-dimmed");
+          }
+        }
+      });
+
+      if (isSearching || isFiltering) {
+        const count = matchedNodeIds.size;
+        statusEl.classList.add("visible");
+        statusEl.innerHTML = count > 0
+          ? `<i class="bi bi-check-circle-fill" aria-hidden="true"></i> ${count} coincidencia${count === 1 ? "" : "s"}`
+          : `<i class="bi bi-exclamation-circle-fill" style="color: var(--gob-rojo);" aria-hidden="true"></i> Sin coincidencias`;
+      } else {
+        statusEl.classList.remove("visible");
+        statusEl.innerHTML = "";
+      }
+    }
+
+    /* ========================================================================
+       MODAL ACCESIBLE DE FICHA INSTITUCIONAL (WAI-ARIA)
+       ======================================================================== */
+    let lastFocusedElement = null;
+    let activeModalNodeId = null;
+
+    function getAncestorChain(nodeId) {
+      const chain = [];
+      let curr = NODE_INDEX.get(nodeId);
+      while (curr) {
+        chain.unshift(curr);
+        curr = curr.parentId ? NODE_INDEX.get(curr.parentId) : null;
+      }
+      return chain;
+    }
+
+    function openNodeModal(nodeId) {
+      const node = NODE_INDEX.get(nodeId);
+      if (!node) return;
+
+      lastFocusedElement = document.activeElement;
+      activeModalNodeId = nodeId;
+
+      const overlay = document.getElementById("nodeModalOverlay");
+      const card = document.getElementById("nodeModalCard");
+      const avatar = document.getElementById("modalNodeAvatar");
+      const levelEl = document.getElementById("modalNodeLevel");
+      const titleEl = document.getElementById("modalNodeTitle");
+      const bcEl = document.getElementById("modalBreadcrumb");
+      const rexEl = document.getElementById("modalRexContent");
+      const childrenBlock = document.getElementById("modalChildrenBlock");
+      const childrenList = document.getElementById("modalChildrenList");
+
+      card.style.setProperty("--modal-accent", node.color || "var(--gob-azul-oscuro)");
+      avatar.style.background = node.color || "var(--gob-azul-oscuro)";
+      avatar.innerHTML = `<i class="bi ${node.icono || 'bi-building'}"></i>`;
+
+      levelEl.className = `org-level-tag ${levelBadgeClass(node.nivel)}`;
+      levelEl.textContent = node.nivelLabel;
+      titleEl.textContent = node.nombre;
+
+      // Breadcrumb interactivo
+      const chain = getAncestorChain(nodeId);
+      bcEl.innerHTML = chain.map((item, idx) => {
+        const isLast = idx === chain.length - 1;
+        if (isLast) {
+          return `<strong style="color: var(--gob-azul-oscuro);">${item.nombre}</strong>`;
+        }
+        return `<button type="button" onclick="openNodeModal('${item.id}')">${item.nombre}</button><span aria-hidden="true">&rsaquo;</span>`;
+      }).join("");
+
+      // Resolución Exenta
+      rexEl.innerHTML = `
+        <div style="margin-bottom: 4px;"><strong>${node.rex || "Normativa Institucional"}</strong></div>
+        <div>${node.rexDetalle || ORG_DATA.normaMarco.glosa}</div>
+      `;
+
+      // Hijos directos
+      const kids = (node.childrenIds || []).map(id => NODE_INDEX.get(id)).filter(Boolean);
+      if (kids.length > 0) {
+        childrenBlock.style.display = "block";
+        document.getElementById("modalChildrenHeading").innerHTML = `
+          <i class="bi bi-diagram-2" aria-hidden="true"></i> Dependencias Directas (${kids.length})
+        `;
+        childrenList.innerHTML = kids.map(k => `
+          <button type="button" class="org-modal-child-btn" onclick="openNodeModal('${k.id}')">
+            <span>${k.nombre}</span>
+            <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+          </button>
+        `).join("");
+      } else {
+        childrenBlock.style.display = "none";
+      }
+
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+      history.replaceState(null, "", `#${node.id}`);
+      document.getElementById("btnCloseModal").focus();
+    }
+
+    function closeNodeModal() {
+      const overlay = document.getElementById("nodeModalOverlay");
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("orgToast");
+      document.getElementById("orgToastText").textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    /* ========================================================================
+       EVENTOS GLOBALES E INICIALIZACIÓN
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      buildIndex();
+      renderHeroStats();
+      renderTreeView();
+      renderFocusView();
+
+      // Delegación de clics y teclado en nodos y botones de colapso
+      document.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-target]");
+        if (toggleBtn) {
+          e.stopPropagation();
+          const target = document.getElementById(toggleBtn.dataset.toggleTarget);
+          if (target) {
+            const collapsed = target.classList.toggle("is-collapsed");
+            toggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+          }
+          return;
+        }
+
+        const card = e.target.closest(".org-node-card[data-node-id]");
+        if (card) {
+          openNodeModal(card.dataset.nodeId);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeNodeModal();
+          return;
+        }
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches(".org-node-card[data-node-id]")) {
+          e.preventDefault();
+          openNodeModal(e.target.dataset.nodeId);
+        }
+      });
+
+      // Buscador
+      const searchInput = document.getElementById("orgSearchInput");
+      const clearBtn = document.getElementById("btnClearSearch");
+      searchInput.addEventListener("input", () => {
+        currentQuery = searchInput.value;
+        clearBtn.classList.toggle("visible", currentQuery.length > 0);
+        applySearchAndFilters();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        currentQuery = "";
+        clearBtn.classList.remove("visible");
+        applySearchAndFilters();
+        searchInput.focus();
+      });
+
+      // Filtros jerárquicos
+      document.querySelectorAll(".org-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".org-filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          applySearchAndFilters();
+        });
+      });
+
+      // Cambio de vistas (Árbol Completo vs. Por División)
+      const viewTreeBtn = document.getElementById("viewTreeBtn");
+      const viewFocusBtn = document.getElementById("viewFocusBtn");
+      const treeView = document.getElementById("treeViewContainer");
+      const focusView = document.getElementById("focusViewContainer");
+
+      viewTreeBtn.addEventListener("click", () => {
+        viewTreeBtn.classList.add("active");
+        viewTreeBtn.setAttribute("aria-selected", "true");
+        viewFocusBtn.classList.remove("active");
+        viewFocusBtn.setAttribute("aria-selected", "false");
+        treeView.classList.remove("hidden-view");
+        focusView.classList.remove("active");
+      });
+
+      viewFocusBtn.addEventListener("click", () => {
+        viewFocusBtn.classList.add("active");
+        viewFocusBtn.setAttribute("aria-selected", "true");
+        viewTreeBtn.classList.remove("active");
+        viewTreeBtn.setAttribute("aria-selected", "false");
+        treeView.classList.add("hidden-view");
+        focusView.classList.add("active");
+        applySearchAndFilters();
+      });
+
+      // Expandir / Contraer todo
+      document.getElementById("btnExpandAll").addEventListener("click", () => {
+        setCollapseState(true);
+        showToast("Todas las ramas del organigrama están expandidas");
+      });
+
+      document.getElementById("btnCollapseAll").addEventListener("click", () => {
+        // Contraemos los listados de unidades dejando visibles divisiones y departamentos
+        document.querySelectorAll(".org-unit-list, .org-staff-children").forEach(el => {
+          el.classList.add("is-collapsed");
+        });
+        document.querySelectorAll(".org-depto-group [data-toggle-target], .org-staff-left [data-toggle-target]").forEach(btn => {
+          btn.setAttribute("aria-expanded", "false");
+        });
+        showToast("Vista resumida: mostrando hasta nivel Departamento");
+      });
+
+      // Leyenda REX 0631
+      const btnLegend = document.getElementById("btnToggleLegend");
+      const legendDrawer = document.getElementById("legendDrawer");
+      btnLegend.addEventListener("click", () => {
+        const isOpen = legendDrawer.classList.toggle("open");
+        btnLegend.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      // Modal cierre y copiado de referencia
+      document.getElementById("btnCloseModal").addEventListener("click", closeNodeModal);
+      document.getElementById("btnCloseModalFooter").addEventListener("click", closeNodeModal);
+      document.getElementById("nodeModalOverlay").addEventListener("click", (e) => {
+        if (e.target.id === "nodeModalOverlay") closeNodeModal();
+      });
+
+      document.getElementById("btnCopyNodeRef").addEventListener("click", () => {
+        const node = NODE_INDEX.get(activeModalNodeId);
+        if (!node) return;
+        const summary = `${node.nombre} (${node.nivelLabel}) — ${node.rex || "REX N.° 0631"} | ${window.location.href}`;
+        navigator.clipboard.writeText(summary).then(() => {
+          showToast("Referencia normativa y enlace copiados al portapapeles");
+        }).catch(() => {
+          showToast("No se pudo copiar automáticamente");
+        });
+      });
+
+      // Controles de Accesibilidad (WCAG 2.1 AA)
+      let fontScale = 1;
+      const updateScale = () => {
+        document.documentElement.style.setProperty("--org-font-scale", fontScale.toFixed(2));
+      };
+      document.getElementById("btnFontUp").addEventListener("click", () => {
+        fontScale = Math.min(1.25, fontScale + 0.08);
+        updateScale();
+      });
+      document.getElementById("btnFontDown").addEventListener("click", () => {
+        fontScale = Math.max(0.85, fontScale - 0.08);
+        updateScale();
+      });
+      document.getElementById("btnFontReset").addEventListener("click", () => {
+        fontScale = 1;
+        updateScale();
+      });
+
+      const btnContrast = document.getElementById("btnContrast");
+      btnContrast.addEventListener("click", () => {
+        const active = document.body.classList.toggle("high-contrast");
+        btnContrast.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      document.getElementById("btnPrintTop").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Abrir nodo directo si llega con hash (#u-ciberseguridad, etc.)
+      if (window.location.hash) {
+        const idFromHash = window.location.hash.replace("#", "");
+        if (NODE_INDEX.has(idFromHash)) {
+          setTimeout(() => openNodeModal(idFromHash), 250);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
